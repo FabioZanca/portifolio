@@ -1,109 +1,371 @@
-*, *::before, *::after{
+
+/* ================================
+   CONFIGURAÇÕES GERAIS
+================================ */
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;}
+    box-sizing: border-box;
+}
 
-.titulo{
-    color: rgb(255, 255, 255);
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #010111;
+    color: #f8f8f8;
+    line-height: 1.7;
+}
+
+/* ================================
+   FUNDO PRINCIPAL
+================================ */
+
+.background {
+    background: linear-gradient(180deg, #010111, #071b32, #010111);
+    min-height: 100vh;
+    padding: 40px 8%;
+}
+
+/* ================================
+   APRESENTAÇÃO
+================================ */
+
+.apresentacao {
     text-align: center;
-    background-position: top;
-    
+    padding: 30px 0 60px;
 }
 
-.foto{
-    width: 400px;
-    display: block;
-    margin: auto;
-    display: flex;
-    border-radius: 50%;
-    padding: 2px;
-    background-color: #ffffff;
-}
-
-.background{
-    background-color: rgba(1, 1, 17, 0.959);
-    padding: 2%;
-    color: #f8f8f8;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    
-}
-
-.ola{
-    color: rgb(255, 255, 255);
-    font-style: italic;
-    display: flex;
-    flex-direction: column;
-    text-align: justify;
-}
-
-.sobre{
+.titulo {
     color: #ffffff;
-    text-align: justify;
-    padding: 2%;
+    font-size: 2.5rem;
+    margin-bottom: 35px;
 }
 
-.formação{
-    padding: 2%;
-    display:flex ;
-    flex-direction: column;
-}
-
-.abillits{
-    color: #f8f8f8;
-    padding: 1%;
-}
-
-.projeto{
-    background-color: #156397;
-    padding: 20px;
-    border-radius: 10px;
-    text-align:center;
-}
-
-.projeto img{
-    width: 100%;
-    max-width: 900px;
+.foto {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
     display: block;
-    margin: 0 auto 20px auto;
-    border-radius: 10px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    padding: 4px;
+    background: #168bd0;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 25px rgba(21, 150, 220, 0.35);
 }
 
-
-.html{
-background-color: #156397;;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    color: #f8f8f8;
+.ola {
+    color: #ffffff;
+    text-align: center;
+    font-style: normal;
 }
 
-.css{
-background-color: #156397;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    color: #f8f8f8;
+.ola h2 {
+    color: #49baff;
+    font-size: 1.3rem;
+}
+
+.ola h1 {
+    font-size: 2rem;
+    margin: 10px 0;
+}
+
+.ola p {
+    color: #c5d4e2;
+    font-size: 1.1rem;
+}
+
+/* ================================
+   SOBRE MIM
+================================ */
+
+.sobre {
+    padding: 35px;
+    margin-bottom: 35px;
+    background-color: rgba(15, 48, 77, 0.65);
+    border-left: 4px solid #168bd0;
+    border-radius: 12px;
+    text-align: justify;
+}
+
+.sobre h2,
+.formacao h2,
+.cursos h2,
+.habilidades h2,
+.projetos h2,
+.contato h2 {
+    color: #49baff;
+    font-size: 1.7rem;
+    margin-bottom: 20px;
+}
+
+.sobre p {
+    color: #d7e1ec;
+    margin-bottom: 12px;
+}
+
+/* ================================
+   FORMAÇÃO ACADÊMICA
+================================ */
+
+.formacao {
+    padding: 30px 0;
+    margin-bottom: 30px;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 15px;
 }
 
-.computadores{
-background-color: #156397;;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    color: #f8f8f8;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+.formacao h2 {
+    margin-bottom: 10px;
 }
 
-
-.link{
-    color: #f8f8f8;
-    background-color: #15639733;
+.formacao-item {
+    background-color: #102d49;
     padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #168bd0;
+    transition: 0.3s;
+}
+
+.formacao-item:hover {
+    transform: translateX(6px);
+    background-color: #16436a;
+}
+
+.formacao-item h3 {
+    color: #ffffff;
+}
+
+.formacao-item p {
+    color: #c5d4e2;
+}
+
+.formacao-item span {
+    color: #49baff;
+    font-size: 0.9rem;
+}
+
+/* ================================
+   CURSOS
+================================ */
+
+.cursos {
+    padding: 30px;
+    margin-bottom: 35px;
+    background-color: rgba(15, 48, 77, 0.65);
+    border-radius: 12px;
+}
+
+.cursos ul {
+    padding-left: 25px;
+}
+
+.cursos li {
+    color: #d7e1ec;
+    margin-bottom: 10px;
+}
+
+/* ================================
+   HABILIDADES
+================================ */
+
+.habilidades {
+    padding: 30px 0;
+    margin-bottom: 35px;
+}
+
+.habilidades-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.computadores,
+.redes,
+.windows,
+.html,
+.css,
+.office {
+    background: linear-gradient(135deg, #156397, #103653);
+    padding: 25px;
+    border-radius: 12px;
+    color: #f8f8f8;
+    min-height: 140px;
+    transition: 0.3s;
+    border: 1px solid rgba(73, 186, 255, 0.15);
+}
+
+.computadores:hover,
+.redes:hover,
+.windows:hover,
+.html:hover,
+.css:hover,
+.office:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: #49baff;
+}
+
+.habilidades-container h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.habilidades-container p {
+    color: #d7e1ec;
+    font-size: 0.95rem;
+}
+
+/* ================================
+   PROJETOS
+================================ */
+
+.projetos {
+    padding: 30px 0;
+    margin-bottom: 35px;
+}
+
+.projeto {
+    background: linear-gradient(135deg, #156397, #102d49);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(73, 186, 255, 0.2);
+    transition: 0.3s;
+}
+
+.projeto:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.projeto h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.projeto img {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+}
+
+.projeto p {
+    color: #e0eaf3;
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+/* ================================
+   CONTATO E RODAPÉ
+================================ */
+
+.contato {
+    text-align: center;
+    padding: 45px 20px 20px;
+    border-top: 1px solid #245274;
+}
+
+.contato p {
+    color: #c5d4e2;
+    margin-bottom: 20px;
+}
+
+.link {
+    display: inline-block;
+    color: #ffffff;
+    background-color: #156397;
+    padding: 12px 25px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.link:hover {
+    background-color: #2196d2;
+    transform: translateY(-3px);
+}
+
+.copyright {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: #8197aa;
+}
+
+/* ================================
+   RESPONSIVIDADE
+================================ */
+
+@media (max-width: 768px) {
+
+    .background {
+        padding: 25px 5%;
+    }
+
+    .titulo {
+        font-size: 2rem;
+    }
+
+    .foto {
+        width: 150px;
+        height: 150px;
+    }
+
+    .ola h1 {
+        font-size: 1.5rem;
+    }
+
+    .ola p {
+        font-size: 0.95rem;
+    }
+
+    .sobre {
+        padding: 22px;
+    }
+
+    .habilidades-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projeto {
+        padding: 20px;
+    }
+
+    .sobre h2,
+    .formacao h2,
+    .cursos h2,
+    .habilidades h2,
+    .projetos h2,
+    .contato h2 {
+        font-size: 1.4rem;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .ola h1 {
+        font-size: 1.25rem;
+    }
+
+    .foto {
+        width: 125px;
+        height: 125px;
+    }
+
+    .link {
+        display: block;
+        margin: 12px 0;
+    }
+
 }
